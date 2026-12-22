@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Mirror - Kalenderregistrierung</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <main class="container">
+
+        <h1>Kalender registrieren</h1>
+
+        <p class="description">
+            Füge einen neuen Kalender zu deinem Smart Mirror hinzu.
+            Gib dazu einen Namen und die zugehörige Kalender-URL ein.
+        </p>
+
+        {% if message %}
+            <div class="message {% if success %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label for="name">Kalendername</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="z. B. Sebastian"
+                maxlength="50"
+                required
+            >
+
+            <label for="url">Kalender-URL (ICS)</label>
+
+            <input
+                type="url"
+                id="url"
+                name="url"
+                placeholder="https://example.com/calendar.ics"
+                required
+            >
+
+            <button type="submit">
+                Kalender registrieren
+            </button>
+
+        </form>
+
+        <section class="info">
+            <h2>Hinweise zur Eingabe</h2>
+
+            <ul>
+                <li>Der Kalendername darf nur aus einem Wort bestehen.</li>
+                <li>Erlaubt sind ausschließlich Buchstaben, einschließlich Umlauten.</li>
+                <li>Der Name darf maximal 50 Zeichen lang sein.</li>
+                <li>Der Name darf noch nicht vergeben sein.</li>
+                <li>Die Kalender-URL muss HTTPS verwenden.</li>
+                <li>Die URL muss auf einen gültigen ICS-Kalender verweisen.</li>
+            </ul>
+        </section>
+
+    </main>
+</body>
+</html>

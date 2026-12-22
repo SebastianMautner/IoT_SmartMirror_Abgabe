@@ -1,0 +1,12 @@
+
+requests
+icalendar
+Flask
+rapidfuzz
+numpy
+sounddevice
+scipy
+vosk
+Adafruit-Blinka
+adafruit-circuitpython-vl53l0x
+python-dotenv
